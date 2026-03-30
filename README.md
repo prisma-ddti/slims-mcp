@@ -1,17 +1,17 @@
 # slims-mcp
 
-An MCP (Model Context Protocol) server that connects to SLIMS (Senayan Library Management System) database to provide library search and information capabilities.
+MCP server that gives AI models direct access to a SLiMS (Senayan Library Management System) MySQL database. Works with any MCP-compatible client — Claude Code, Claude Desktop, Gemini CLI, GPT (via MCP bridge), and others.
 
-> **Note:** Currently tested with SLIMS version 9 (Bulian). Other versions may require adjustments.
+Tested against SLiMS v9 Bulian. Other versions should work as long as they share the same database schema.
 
-## Features
+## Tools
 
-- **search_books** - Search books by title, author, or subject with pagination
-- **search_latest_books** - Get recently added books
-- **search_popular_books** - Get most borrowed books based on loan history
-- **check_book_availability** - Check if a book is available for borrowing
-- **get_total_books** - Get total book count statistics
-- **get_popular_subjects** - Get popular subjects/topics
+- `search_books` — search by title, author, or subject with pagination
+- `search_latest_books` — recently added books
+- `search_popular_books` — most borrowed books based on loan history
+- `check_book_availability` — check if a book is available for borrowing
+- `get_total_books` — total book count statistics
+- `get_popular_subjects` — popular subjects/topics
 
 ## Installation
 
@@ -34,9 +34,9 @@ Set environment variables before running:
 
 ## Usage
 
-### Using .env file (Recommended)
+### Using .env file
 
-Create a `.env` file in the project directory and use `cwd` in your MCP config:
+Create a `.env` file in the project directory and point `cwd` to it:
 
 ```json
 {
@@ -67,7 +67,7 @@ Create a `.env` file in the project directory and use `cwd` in your MCP config:
 }
 ```
 
-### MCP Client Config Locations
+### MCP client config locations
 
 | Client         | Config Path                                   |
 | -------------- | --------------------------------------------- |
